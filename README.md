@@ -84,49 +84,44 @@ docker ps
 docker logs -f apex-vanguard
 ```
 
-## Publish the Docker image with GitHub Container Registry
+## Public Docker image (Docker Hub)
 
-GitHub repositories store the source code. The built container image can be published separately to **GitHub Container Registry (GHCR)** and linked from the repository README.
+The public Docker image is available on Docker Hub:
 
-1. Create a GitHub Personal Access Token with package-write permission (commonly `write:packages`; add `read:packages` when you need to pull private images).
-2. Sign in to GHCR:
+- **Docker Hub repository:** [sherriknight/apex-vanguard](https://hub.docker.com/r/sherriknight/apex-vanguard)
+- **Published image:** `sherriknight/apex-vanguard:latest`
+- **Published tag:** `latest`
 
-```bash
-echo "$GH_TOKEN" | docker login ghcr.io -u YOUR_GITHUB_USERNAME --password-stdin
-```
-
-3. Tag the image using your GitHub username or organization in lowercase:
+Pull the public image:
 
 ```bash
-docker tag apex-vanguard:latest ghcr.io/YOUR_GITHUB_USERNAME/apex-vanguard:latest
+docker pull sherriknight/apex-vanguard:latest
 ```
 
-4. Push it:
+Run it locally (the image serves the website through Nginx on container port `80`):
 
 ```bash
-docker push ghcr.io/YOUR_GITHUB_USERNAME/apex-vanguard:latest
+docker run -d \
+  --name apex-vanguard \
+  --restart unless-stopped \
+  -p 8080:80 \
+  sherriknight/apex-vanguard:latest
 ```
 
-5. In GitHub, open the published package settings and set its visibility to **Public** if you want recruiters to pull it without authentication. Then add the package URL to this README.
+Open `http://localhost:8080` in your browser.
 
-Example pull command:
-
-```bash
-docker pull ghcr.io/YOUR_GITHUB_USERNAME/apex-vanguard:latest
-```
-
-> Do not commit access tokens, passwords, or other secrets to this repository. Use an environment variable or an approved secret manager.
+> The Docker image is hosted separately on Docker Hub; this GitHub repository contains the source code and project documentation, not a Docker image archive (`.tar`).
 
 ## AWS EC2 deployment
 
-AWS EC2 has been used as the project's cloud hosting/deployment service. A typical container-based deployment flow is:
+AWS EC2 has been used as the project's cloud hosting/deployment service. A typical container-based deployment flow using the existing public Docker Hub image is:
 
 1. Launch or use an EC2 instance and install Docker for the instance's operating system.
 2. Configure the EC2 security group to allow inbound web traffic on the host port you intend to publish (for example, TCP `80`). Restrict SSH access to your own IP address.
-3. Pull the image from GHCR (or use the image source you have configured):
+3. Pull the public image from Docker Hub:
 
 ```bash
-sudo docker pull ghcr.io/YOUR_GITHUB_USERNAME/apex-vanguard:latest
+sudo docker pull sherriknight/apex-vanguard:latest
 ```
 
 4. Run the container. This example assumes the application listens on port `80` inside the container:
@@ -136,7 +131,7 @@ sudo docker run -d \
   --name apex-vanguard \
   --restart unless-stopped \
   -p 80:80 \
-  ghcr.io/YOUR_GITHUB_USERNAME/apex-vanguard:latest
+  sherriknight/apex-vanguard:latest
 ```
 
 5. Visit the EC2 instance's public DNS name or public IP address in a browser. Use the actual port and network configuration for your deployment.
@@ -153,10 +148,11 @@ apex-vanguard/
 ├── car_video_three.mp4
 ├── car_video_four.mp4
 ├── Dockerfile                 # include the Dockerfile used to build your image
-└── README.md
+├── README.md
+└── APEX_VANGUARD_Project_Overview.pdf  # optional project brief for reviewers
 ```
 
-If the MP4 files make the repository too large, consider Git LFS or hosting the media separately and updating the video paths. Make sure you have permission to publish all images, videos, fonts, and other media included in the repository or container image.
+Check the size of each MP4 before committing. GitHub warns for regular Git files larger than 50 MiB and blocks files larger than 100 MiB; use Git LFS or host oversized media separately and update the video paths. Make sure you have permission to publish all images, videos, fonts, and other media included in the repository or container image.
 
 ## Possible future improvements
 
