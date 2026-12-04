@@ -4,6 +4,8 @@ A dark, motorsport-inspired, single-page website concept focused on Formula 1 ca
 
 > **Project status:** The front-end has been containerized with Docker, and the project owner reports that the Docker container runs successfully. AWS EC2 has also been used for hosting/deployment.
 
+> **Live demo:** [http://18.212.248.187/](http://18.212.248.187/) — deployed on AWS EC2 and reported working by the project owner. The site currently uses HTTP (not HTTPS).
+
 ## Project overview
 
 APEX VANGUARD is a front-end showcase experience. It is built with standard web technologies rather than a front-end framework:
@@ -114,7 +116,14 @@ Open `http://localhost:8080` in your browser.
 
 ## AWS EC2 deployment
 
-AWS EC2 has been used as the project's cloud hosting/deployment service. A typical container-based deployment flow using the existing public Docker Hub image is:
+The application is deployed on an AWS EC2 instance and the project owner has confirmed that the public endpoint is working:
+
+- **Live website:** [http://18.212.248.187/](http://18.212.248.187/)
+- **Hosting:** AWS EC2
+- **Container runtime:** Docker
+- **Image source:** [Docker Hub — sherriknight/apex-vanguard](https://hub.docker.com/r/sherriknight/apex-vanguard)
+
+A typical container-based deployment flow using the existing public Docker Hub image is:
 
 1. Launch or use an EC2 instance and install Docker for the instance's operating system.
 2. Configure the EC2 security group to allow inbound web traffic on the host port you intend to publish (for example, TCP `80`). Restrict SSH access to your own IP address.
