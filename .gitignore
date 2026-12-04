@@ -1,0 +1,25 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Editor / tool settings
+.vscode/
+.idea/
+
+# Dependencies (not needed for this static HTML project)
+node_modules/
+
+# Docker image archives - publish images through Docker Hub instead
+*.tar
+*.tar.gz
